@@ -1,0 +1,292 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background-color: #240a12;
+    /* Deep romantic maroon */
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+    user-select: none;
+}
+
+#canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+/* Vignette overlay */
+#canvas-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 20%, #17040a 110%);
+    pointer-events: none;
+    /* Let clicks pass through to canvas */
+}
+
+#ui-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(36, 10, 18, 0.75);
+    backdrop-filter: blur(15px);
+    transition: opacity 1.5s ease-in-out, visibility 1.5s;
+}
+
+.content {
+    text-align: center;
+    padding: 3.5rem;
+    border-radius: 24px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 77, 109, 0.3);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(255, 77, 109, 0.15);
+    max-width: 650px;
+    width: 90%;
+    transform: translateY(0) scale(1);
+    transition: transform 1.5s cubic-bezier(0.19, 1, 0.22, 1), opacity 1.5s ease;
+}
+
+#ui-container.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#ui-container.hide .content {
+    transform: translateY(-50px) scale(0.95);
+    opacity: 0;
+}
+
+#letter-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1.5s ease-in-out, visibility 1.5s;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#letter-container.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.letter-content {
+    background: rgba(36, 10, 18, 0.75);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 77, 109, 0.3);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(255, 77, 109, 0.15);
+    padding: 3rem 4rem;
+    border-radius: 12px;
+    max-width: 700px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    text-align: left;
+}
+
+.letter-content::-webkit-scrollbar {
+    width: 6px;
+}
+.letter-content::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.2); 
+    border-radius: 4px;
+}
+.letter-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 77, 109, 0.5); 
+    border-radius: 4px;
+}
+
+.letter-content p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.letter-content p:last-of-type {
+    margin-top: 2.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #ffb3c6;
+    font-style: italic;
+}
+
+.letter-btn-wrapper {
+    text-align: center;
+    margin-top: 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #ff4d6d, #ffb3c6, #ff758f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    text-shadow: 0 0 20px rgba(255, 77, 109, 0.4);
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-style: italic;
+    color: #ffb3c6;
+    margin-bottom: 2rem;
+    font-weight: 400;
+}
+
+.message {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    margin-bottom: 3.5rem;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.5px;
+}
+
+.glow-btn {
+    padding: 1.2rem 3rem;
+    font-size: 1.1rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(45deg, #ff4d6d, #c9184a, #ff4d6d);
+    background-size: 200% auto;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 77, 109, 0.5);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.glow-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 77, 109, 0.7);
+    background-position: right center;
+}
+
+.glow-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.drag-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Montserrat', sans-serif;
+    color: rgba(255, 77, 109, 0.8);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 2s ease;
+    animation: pulse 2.5s infinite ease-in-out;
+}
+
+.drag-hint.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.3;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: translateX(-50%) translateY(-5px);
+    }
+
+    100% {
+        opacity: 0.3;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    font-family: 'Montserrat', sans-serif;
+    color: #ff4d6d;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    opacity: 0;
+}
+
+.loading.show {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 3.2rem;
+    }
+
+    .subtitle {
+        font-size: 1.5rem;
+    }
+
+    .message {
+        font-size: 1rem;
+    }
+
+    .content {
+        padding: 2.5rem 1.5rem;
+    }
+}
